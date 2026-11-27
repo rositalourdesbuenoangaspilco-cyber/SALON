@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOANNE SPA - Tienda de Belleza</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f8e9f5, #e8d9f8, #fff0f5);
+    color: #3d2945;
+    padding-bottom: 35px;
+}
+
+.app {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: auto;
+    background: #fffaff;
+    box-shadow: 0 0 25px #b78bb855;
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #58265f, #a34c91, #d58cb9);
+    color: white;
+    padding: 28px 20px 32px;
+    text-align: center;
+    border-radius: 0 0 35px 35px;
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    margin: auto auto 10px;
+    border: 2px solid #f8dca5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: #ffe4a9;
+    background: #ffffff18;
+}
+
+header h1 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    letter-spacing: 3px;
+}
+
+header p {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 7px;
+    color: #ffe9f6;
+}
+
+.banner {
+    margin: 20px 15px;
+    padding: 25px 20px;
+    border-radius: 22px;
+    color: white;
+    background: linear-gradient(120deg, #713e79, #c27cae);
+    box-shadow: 0 7px 18px #a76c9b40;
+}
+
+.banner h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+.banner p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.banner button {
+    margin-top: 15px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ffe4ad;
+    color: #60375f;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+section {
+    padding: 10px 16px;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #713e79;
+    margin: 12px 0 15px;
+}
+
+.categories {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+}
+
+.category {
+    border: 1px solid #d8b2d5;
+    background: white;
+    color: #754578;
+    border-radius: 20px;
+    padding: 9px 15px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.category.active {
+    background: #804b83;
+    color: white;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.product {
+    background: white;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 4px 13px #8f578b18;
+    border: 1px solid #f0e2ef;
+}
+
+.product-image {
+    height: 125px;
+    background: linear-gradient(135deg, #f7e4f1, #e8d6f1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 62px;
+}
+
+.product-info {
+    padding: 11px;
+}
+
+.product-info h3 {
+    font-size: 14px;
+    color: #603765;
+    min-height: 35px;
+}
+
+.product-info p {
+    font-size: 11px;
+    color: #927b91;
+    min-height: 30px;
+    margin: 5px 0;
+}
+
+.price {
+    color: #a34783;
+    font-weight: bold;
+    font-size: 17px;
+    margin: 8px 0;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 9px;
+    background: linear-gradient(120deg, #824c85, #bd73a7);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-btn:active {
+    transform: scale(.97);
+}
+
+.cart-box, .customer-box {
+    background: white;
+    border-radius: 18px;
+    padding: 16px;
+    margin-top: 10px;
+    box-shadow: 0 4px 14px #8f578b18;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid #f1e5f0;
+    padding: 12px 0;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-name {
+    flex: 1;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.cart-price {
+    font-size: 12px;
+    color: #a34c91;
+    margin-top: 4px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.quantity button {
+    width: 27px;
+    height: 27px;
+    border: none;
+    border-radius: 50%;
+    background: #ead5eb;
+    color: #683b70;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.remove-btn {
+    border: none;
+    background: none;
+    color: #d65a7b;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.empty {
+    text-align: center;
+    padding: 22px 5px;
+    color: #a28ba1;
+    font-size: 13px;
+}
+
+.total {
+    border-top: 2px dashed #e3cce1;
+    margin-top: 12px;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    color: #713e79;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.customer-box label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #704477;
+    margin: 12px 0 6px;
+}
+
+.customer-box input {
+    width: 100%;
+    border: 1px solid #e1c9df;
+    border-radius: 11px;
+    padding: 13px;
+    outline: none;
+    font-size: 14px;
+    background: #fffaff;
+}
+
+.customer-box input:focus {
+    border-color: #a34c91;
+}
+
+.address {
+    padding: 12px;
+    background: #f8edf7;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #704477;
+    line-height: 1.5;
+}
+
+.checkout {
+    width: 100%;
+    padding: 15px;
+    margin-top: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #63356c, #b45b98);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #987d98;
+    font-size: 12px;
+}
+
+footer strong {
+    color: #824c85;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #241329aa;
+    z-index: 10;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 420px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 20px;
+    padding: 22px;
+}
+
+.modal-content h2 {
+    color: #824c85;
+    font-family: Georgia, serif;
+    margin-bottom: 15px;
+}
+
+#orderSummary {
+    white-space: pre-wrap;
+    background: #fbf3fa;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #563b59;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 12px 7px;
+    border: none;
+    border-radius: 10px;
+    background: #824c85;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-buttons .close {
+    background: #eadfeb;
+    color: #63356c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <div class="logo">J</div>
+    <h1>JOANNE SPA</h1>
+    <p>BELLEZA · CUIDADO · BIENESTAR</p>
+</header>
+
+<div class="banner">
+    <h2>¡Realza tu belleza!</h2>
+    <p>
+        Descubre nuestros productos de belleza y cuidado personal.
+        En JOANNE SPA tenemos todo para consentirte.
+    </p>
+    <button onclick="irCatalogo()">VER PRODUCTOS</button>
+</div>
+
+<section id="catalogo">
+    <h2 class="section-title">✨ Nuestro catálogo</h2>
+
+    <div class="categories">
+        <button class="category active" onclick="filtrar('Todos',this)">Todos</button>
+        <button class="category" onclick="filtrar('Cabello',this)">Cabello</button>
+        <button class="category" onclick="filtrar('Rostro',this)">Rostro</button>
+        <button class="category" onclick="filtrar('Uñas',this)">Uñas</button>
+        <button class="category" onclick="filtrar('Accesorios',this)">Accesorios</button>
+    </div>
+
+    <div class="products" id="products"></div>
+</section>
+
+<section>
+    <h2 class="section-title">🛍️ Mi carrito</h2>
+
+    <div class="cart-box">
+        <div id="cartItems">
+            <div class="empty">Tu carrito está vacío 💗</div>
+        </div>
+
+        <div class="total">
+            <span>Total a pagar:</span>
+            <span id="total">S/ 0.00</span>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">📝 Datos del cliente</h2>
+
+    <div class="customer-box">
+
+        <label for="customerName">Nombre completo:</label>
+        <input type="text" id="customerName"
+               placeholder="Escribe tu nombre">
+
+        <label>Dirección del establecimiento:</label>
+        <div class="address">
+            📍 Av. La Retama número 400, Lajas
+        </div>
+
+        <button class="checkout" onclick="confirmarPedido()">
+            CONFIRMAR PEDIDO 💜
+        </button>
+
+    </div>
+</section>
+
+<footer>
+    <strong>JOANNE SPA</strong>
+    <p>Gracias por elegirnos 💗</p>
+    <p>Tu belleza es nuestra inspiración.</p>
+</footer>
+
+</div>
+
+<!-- VENTANA DE CONFIRMACION -->
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2>💜 Resumen de tu pedido</h2>
+        <div id="orderSummary"></div>
+
+        <div class="modal-buttons">
+            <button onclick="copiarPedido()">COPIAR PEDIDO</button>
+            <button class="close" onclick="cerrarModal()">CERRAR</button>
+        </div>
+    </div>
+</div>
+
+<script>
+
+// PRODUCTOS DE LA TIENDA
+
+const productos = [
+    {
+        id: 1,
+        nombre: "Shampoo nutritivo",
+        descripcion: "Limpieza y cuidado para tu cabello.",
+        precio: 25.00,
+        categoria: "Cabello",
+        imagen: "🧴"
+    },
+    {
+        id: 2,
+        nombre: "Acondicionador",
+        descripcion: "Suavidad y brillo para tu cabello.",
+        precio: 28.00,
+        categoria: "Cabello",
+        imagen: "🧴"
+    },
+    {
+        id: 3,
+        nombre: "Mascarilla capilar",
+        descripcion: "Hidratación profunda.",
+        precio: 35.00,
+        categoria: "Cabello",
+        imagen: "🫙"
+    },
+    {
+        id: 4,
+        nombre: "Aceite para cabello",
+        descripcion: "Nutrición y brillo intenso.",
+        precio: 22.00,
+        categoria: "Cabello",
+        imagen: "✨"
+    },
+    {
+        id: 5,
+        nombre: "Crema facial",
+        descripcion: "Hidratación para tu rostro.",
+        precio: 30.00,
+        categoria: "Rostro",
+        imagen: "🧴"
+    },
+    {
+        id: 6,
+        nombre: "Sérum facial",
+        descripcion: "Cuidado especial para tu piel.",
+        precio: 42.00,
+        categoria: "Rostro",
+        imagen: "💧"
+    },
+    {
+        id: 7,
+        nombre: "Esmalte de uñas",
+        descripcion: "Color y belleza para tus uñas.",
+        precio: 12.00,
+        categoria: "Uñas",
+        imagen: "💅"
+    },
+    {
+        id: 8,
+        nombre: "Kit de manicure",
+        descripcion: "Accesorios para tus uñas.",
+        precio: 38.00,
+        categoria: "Uñas",
+        imagen: "💖"
+    },
+    {
+        id: 9,
+        nombre: "Protector térmico",
+        descripcion: "Protección antes del secado.",
+        precio: 32.00,
+        categoria: "Cabello",
+        imagen: "🌸"
+    },
+    {
+        id: 10,
+        nombre: "Brocha de maquillaje",
+        descripcion: "Ideal para tu maquillaje diario.",
+        precio: 18.00,
+        categoria: "Accesorios",
+        imagen: "🖌️"
+    }
+];
+
+// CARRITO DE COMPRAS
+
+let carrito = [];
+let ultimoPedido = "";
+
+// MOSTRAR PRODUCTOS
+
+function mostrarProductos(categoria = "Todos") {
+
+    const contenedor = document.getElementById("products");
+    contenedor.innerHTML = "";
+
+    const lista = categoria === "Todos"
+        ? productos
+        : productos.filter(p => p.categoria === categoria);
+
+    lista.forEach(producto => {
+
+        contenedor.innerHTML += `
+            <div class="product">
+                <div class="product-image">
+                    ${producto.imagen}
+                </div>
+
+                <div class="product-info">
+                    <h3>${producto.nombre}</h3>
+                    <p>${producto.descripcion}</p>
+
+                    <div class="price">
+                        S/ ${producto.precio.toFixed(2)}
+                    </div>
+
+                    <button class="add-btn"
+                        onclick="agregar(${producto.id})">
+                        + AGREGAR
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+// FILTRAR CATEGORIAS
+
+function filtrar(categoria, boton) {
+
+    document.querySelectorAll(".category").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    boton.classList.add("active");
+
+    mostrarProductos(categoria);
+}
+
+// AGREGAR PRODUCTOS
+
+function agregar(id) {
+
+    const producto = productos.find(p => p.id === id);
+
+    const existente = carrito.find(p => p.id === id);
+
+    if (existente) {
+        existente.cantidad++;
+    } else {
+        carrito.push({
+            ...producto,
+            cantidad: 1
+        });
+    }
+
+    actualizarCarrito();
+}
+
+// AUMENTAR CANTIDAD
+
+function aumentar(id) {
+
+    const producto = carrito.find(p => p.id === id);
+
+    if (producto) {
+        producto.cantidad++;
+    }
+
+    actualizarCarrito();
+}
+
+// DISMINUIR CANTIDAD
+
+function disminuir(id) {
+
+    const producto = carrito.find(p => p.id === id);
+
+    if (!producto) return;
+
+    producto.cantidad--;
+
+    if (producto.cantidad <= 0) {
+        carrito = carrito.filter(p => p.id !== id);
+    }
+
+    actualizarCarrito();
+}
+
+// ELIMINAR PRODUCTO
+
+function eliminar(id) {
+
+    carrito = carrito.filter(p => p.id !== id);
+
+    actualizarCarrito();
+}
+
+// ACTUALIZAR CARRITO Y TOTAL
+
+function actualizarCarrito() {
+
+    const contenedor = document.getElementById("cartItems");
+
+    contenedor.innerHTML = "";
+
+    let total = 0;
+
+    if (carrito.length === 0) {
+
+        contenedor.innerHTML = `
+            <div class="empty">
+                Tu carrito está vacío 💗
+            </div>
+        `;
+
+    } else {
+
+        carrito.forEach(producto => {
+
+            const subtotal = producto.precio * producto.cantidad;
+
+            total += subtotal;
+
+            contenedor.innerHTML += `
+                <div class="cart-item">
+
+                    <div class="cart-name">
+                        ${producto.nombre}
+                        <div class="cart-price">
+                            S/ ${subtotal.toFixed(2)}
+                        </div>
+                    </div>
+
+                    <div class="quantity">
+                        <button onclick="disminuir(${producto.id})">−</button>
+
+                        <strong>${producto.cantidad}</strong>
+
+                        <button onclick="aumentar(${producto.id})">+</button>
+                    </div>
+
+                    <button class="remove-btn"
+                        onclick="eliminar(${producto.id})"
+                        aria-label="Eliminar producto">
+                        🗑️
+                    </button>
+
+                </div>
+            `;
+        });
+    }
+
+    document.getElementById("total").textContent =
+        "S/ " + total.toFixed(2);
+}
+
+// CONFIRMAR PEDIDO
+
+function confirmarPedido() {
+
+    const nombre = document.getElementById("customerName")
+        .value.trim();
+
+    if (nombre === "") {
+        alert("Por favor, escribe el nombre del cliente.");
+        return;
+    }
+
+    if (carrito.length === 0) {
+        alert("Primero debes agregar productos al carrito.");
+        return;
+    }
+
+    let total = 0;
+
+    let resumen = "💜 JOANNE SPA 💜\n";
+    resumen += "RESUMEN DEL PEDIDO\n";
+    resumen += "--------------------------\n";
+    resumen += "Cliente: " + nombre + "\n";
+    resumen += "Dirección: Av. La Retama número 400, Lajas\n";
+    resumen += "--------------------------\n";
+    resumen += "PRODUCTOS:\n\n";
+
+    carrito.forEach(producto => {
+
+        const subtotal = producto.precio * producto.cantidad;
+
+        total += subtotal;
+
+        resumen += producto.nombre + "\n";
+        resumen += "Cantidad: " + producto.cantidad + "\n";
+        resumen += "Subtotal: S/ " + subtotal.toFixed(2) + "\n\n";
+    });
+
+    resumen += "--------------------------\n";
+    resumen += "TOTAL: S/ " + total.toFixed(2) + "\n";
+    resumen += "--------------------------\n";
+    resumen += "¡Gracias por comprar en JOANNE SPA! 💗";
+
+    ultimoPedido = resumen;
+
+    document.getElementById("orderSummary").textContent = resumen;
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+// COPIAR RESUMEN DEL PEDIDO
+
+async function copiarPedido() {
+
+    try {
+
+        await navigator.clipboard.writeText(ultimoPedido);
+
+        alert("¡Pedido copiado correctamente! 💜");
+
+    } catch (error) {
+
+        const area = document.createElement("textarea");
+        area.value = ultimoPedido;
+
+        document.body.appendChild(area);
+        area.select();
+
+        document.execCommand("copy");
+
+        area.remove();
+
+        alert("¡Pedido copiado!");
+
+    }
+}
+
+// CERRAR VENTANA
+
+function cerrarModal() {
+
+    document.getElementById("modal").style.display = "none";
+}
+
+// IR AL CATALOGO
+
+function irCatalogo() {
+
+    document.getElementById("catalogo").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// CERRAR MODAL AL TOCAR AFUERA
+
+document.getElementById("modal").addEventListener("click", function(e) {
+
+    if (e.target === this) {
+        cerrarModal();
+    }
+
+});
+
+// INICIAR APLICACION
+
+mostrarProductos();
+actualizarCarrito();
+
+</script>
+
+</body>
+</html>
